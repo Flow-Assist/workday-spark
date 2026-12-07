@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All model calls go through `src/routes/api/ai.ts`; each tool's prompt lives in `src/lib/ai-prompts.server.ts`. Why: prompts and the gateway key stay on the server.
+- The request shape for `/api/ai` is the Zod schema in `src/lib/ai-schema.ts`, shared by screens and the route. Why: one source for field names and length limits.
+- Form tools use `useAiGeneration` + `OutputPanel` + `ToolPage`; chat uses AI Elements in `src/components/ai-elements`. Why: every output stays editable with the same Copy/Regenerate behaviour.
+- No database, sign-in or browser storage. Why: the owner asked for nothing to be saved between visits.
+- Brand colours and gradients are tokens/utilities in `src/styles.css` (`bg-brand-gradient`, Button `variant="brand"`). Why: keeps the look consistent.
